@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweetpot - Tanaman Kaktus Berkualitas</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>🌵 Sweetpot</h1>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="active">Beranda</a></li>
+                <li><a href="about.html">Tentang Kami</a></li>
+                <li><a href="products.html">Produk</a></li>
+                <li><a href="care.html">Panduan Perawatan</a></li>
+                <li><a href="contact.html">Kontak</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Selamat Datang di Sweetpot</h1>
+                <p class="hero-subtitle">Koleksi Tanaman Kaktus Terbaik untuk Rumah dan Kantor Anda</p>
+                <p class="hero-description">Temukan berbagai jenis kaktus cantik yang mudah dirawat dan tahan lama. Sempurna untuk dekorasi ruangan Anda!</p>
+                <div class="hero-buttons">
+                    <a href="products.html" class="btn btn-primary">Lihat Produk</a>
+                    <a href="contact.html" class="btn btn-secondary">Hubungi Kami</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-image">
+                    <img src="images/logo.png" alt="Sweetpot Logo" class="hero-logo">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Mengapa Memilih Sweetpot?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🌱</div>
+                    <h3>Kualitas Terbaik</h3>
+                    <p>Semua tanaman dipilih dengan teliti untuk memastikan kesehatan dan kualitas terbaik</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💧</div>
+                    <h3>Mudah Dirawat</h3>
+                    <p>Kaktus kami sangat mudah dirawat, cocok untuk pemula maupun yang sibuk</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Beragam Pilihan</h3>
+                    <p>Koleksi lengkap dari kaktus mini hingga besar dengan berbagai bentuk unik</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📦</div>
+                    <h3>Pengiriman Aman</h3>
+                    <p>Dikemas dengan rapi dan aman untuk memastikan tanaman sampai dalam kondisi sempurna</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <div class="container">
+            <h2>Siap Mempercantik Ruangan Anda?</h2>
+            <p>Jelajahi koleksi kaktus kami dan temukan yang sempurna untuk Anda</p>
+            <a href="products.html" class="btn btn-light">Lihat Katalog Produk</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>🌵 Sweetpot</h3>
+                    <p>Tanaman kaktus berkualitas untuk rumah dan kantor Anda</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Link Cepat</h4>
+                    <ul>
+                        <li><a href="index.html">Beranda</a></li>
+                        <li><a href="about.html">Tentang Kami</a></li>
+                        <li><a href="products.html">Produk</a></li>
+                        <li><a href="contact.html">Kontak</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Kontak</h4>
+                    <p>📧 Email: sweetpotshop55@gmail.com</p>
+                    <p>📱 Telepon: 081386414411</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Sweetpot. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+        
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

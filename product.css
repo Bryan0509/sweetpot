@@ -1,0 +1,345 @@
+/* --- Perbaikan Layout Gambar --- */
+.products-page { 
+    display: none; 
+}
+.products-page.active { 
+    display: block;
+}
+
+.product-image {
+    position: relative;
+    /* Trik untuk membuat container gambar memiliki aspek rasio 1:1 (persegi) */
+    width: 100%;
+    padding-bottom: 100%; /* Membuat tinggi sama dengan lebar */
+    overflow: hidden;
+    border-radius: 8px 8px 0 0; /* Sesuaikan sudut atas card */
+}
+
+.product-image img {
+    /* Posisikan gambar secara absolut untuk mengisi container 1:1 */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Pastikan gambar menutupi area 1:1 tanpa terdistorsi */
+    object-fit: cover; 
+    display: block;
+}
+
+/* --- Gaya Pagination (Existing) --- */
+.pagination-controls {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 40px;
+    padding-top: 10px;
+    border-top: 1px solid #eee;
+}
+.pagination-controls button {
+    padding: 10px 15px;
+    border: 1px solid #ccc;
+    background-color: #fff;
+    color: #333;
+    cursor: pointer;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+.pagination-controls button.current {
+    background-color: #5a8f3a; 
+    color: white;
+    border-color: #5a8f3a;
+}
+/* Styling untuk products-grid agar kartu produk rapi */
+.products-grid {
+    display: grid;
+    /* Ubah ini jika Anda ingin lebih dari 3 kolom */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+    gap: 30px; /* Jarak antar kartu produk */
+}
+
+/* Styling utama untuk setiap kartu produk */
+.product-card {
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    overflow: hidden; /* Pastikan gambar tidak keluar dari border-radius */
+    display: flex; /* Gunakan flexbox untuk tata letak internal card */
+    flex-direction: column; /* Susun elemen secara vertikal */
+    height: 100%; /* Penting: agar semua kartu memiliki tinggi yang sama */
+}
+
+.product-image {
+    position: relative;
+    width: 100%;
+    /* Rasio aspek untuk gambar, misalnya 4:3 */
+    padding-bottom: 75%; /* (height / width) * 100% = (300/400)*100 = 75% */
+    overflow: hidden;
+}
+
+.product-image img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Pastikan gambar mengisi area tanpa terdistorsi */
+    transition: transform 0.3s ease;
+}
+
+.product-image img:hover {
+    transform: scale(1.05);
+}
+
+.product-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: #28a745; /* Warna badge populer */
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.8em;
+    font-weight: 600;
+    z-index: 10;
+}
+
+/* Tambahan untuk badge spesial/premium jika ada */
+.product-badge.special {
+    background-color: #ffc107; /* Warna kuning */
+    color: #333;
+}
+.product-badge.premium {
+    background-color: #6f42c1; /* Warna ungu */
+}
+.product-badge.hemat {
+    background-color: #17a2b8; /* Warna biru */
+}
+
+
+/* Info produk di dalam card */
+.product-info {
+    padding: 15px;
+    flex-grow: 1; /* Penting: agar bagian info mengisi sisa ruang yang tersedia */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Untuk meratakan konten dan mendorong tombol ke bawah */
+}
+
+.product-info h3 {
+    font-size: 1.3em;
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.product-description {
+    font-size: 0.9em;
+    color: #666;
+    margin-bottom: 10px;
+    line-height: 1.5;
+    /* Penting: Batasi jumlah baris deskripsi */
+    display: -webkit-box;
+    -webkit-line-clamp: 3; /* Tampilkan maksimal 3 baris */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis; /* Tambahkan elipsis jika teks terpotong */
+    flex-grow: 1; /* Deskripsi bisa memanjang jika ada ruang */
+}
+
+.product-price {
+    font-size: 1.2em;
+    font-weight: 700;
+    color: #28a745; /* Warna harga */
+    margin-bottom: 10px;
+}
+
+.product-meta {
+    display: flex;
+    flex-wrap: wrap; /* Jika item meta terlalu banyak, bisa wrap ke baris baru */
+    gap: 10px;
+    font-size: 0.85em;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.product-meta span {
+    background-color: #e9f7ef; /* Latar belakang untuk meta info */
+    padding: 5px 10px;
+    border-radius: 3px;
+    white-space: nowrap; /* Jangan memecah teks meta ke baris baru */
+}
+
+
+/* Styling untuk tombol Beli Sekarang */
+.btn-wa { /* Menggunakan .btn-wa karena ini tombol spesifik */
+    display: inline-block; /* Agar bisa diatur width dan padding */
+    width: auto; /* Otomatis menyesuaikan konten */
+    padding: 8px 15px; /* Perkecil padding untuk tombol */
+    margin-top: 10px; /* Jarak dari elemen di atasnya */
+    background-color: #28a745; /* Warna hijau */
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 20px; /* Lebih membulat */
+    font-size: 0.9em; /* Ukuran font lebih kecil */
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    align-self: flex-start; /* Posisikan tombol di kiri jika flex-direction column */
+}
+
+.btn-wa:hover {
+    background-color: #218838; /* Warna hijau lebih gelap saat hover */
+    transform: translateY(-2px); /* Efek sedikit naik */
+}
+
+/* Pagination controls */
+.pagination-controls {
+    text-align: center;
+    margin-top: 40px;
+    margin-bottom: 40px;
+}
+
+.pagination-controls button {
+    background-color: #f0f0f0;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 8px 15px;
+    margin: 0 5px;
+    cursor: pointer;
+    font-size: 1em;
+    color: #555;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.pagination-controls button.current {
+    background-color: #28a745;
+    color: white;
+    border-color: #28a745;
+    font-weight: 600;
+}
+
+.pagination-controls button:hover:not(.current) {
+    background-color: #e0e0e0;
+}
+
+/* Product Note Section */
+.product-note {
+    background-color: #f8fcf8; /* Latar belakang agak hijau muda */
+    border: 1px solid #e0f2e0; /* Border hijau muda */
+    border-radius: 10px;
+    padding: 30px;
+    margin-top: 40px;
+    text-align: left;
+}
+
+.product-note h3 {
+    color: #28a745;
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 1.5em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.product-note ul {
+    list-style: none; /* Hapus bullet default */
+    padding: 0;
+    margin: 0;
+}
+
+.product-note li {
+    margin-bottom: 10px;
+    color: #444;
+    font-size: 1.05em;
+    position: relative;
+    padding-left: 25px; /* Ruang untuk ikon kustom */
+}
+
+.product-note li::before {
+    content: '✅'; /* Ikon centang kustom */
+    position: absolute;
+    left: 0;
+    color: #28a745;
+    font-size: 1.1em;
+}
+
+/* Call to Action Section */
+.cta {
+    background-color: #28a745; /* Warna hijau solid */
+    color: white;
+    padding: 60px 0;
+    text-align: center;
+    margin-top: 60px;
+    border-radius: 10px; /* Jika ingin sudut membulat */
+}
+
+.cta h2 {
+    font-size: 2.5em;
+    margin-bottom: 15px;
+}
+
+.cta p {
+    font-size: 1.1em;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+.cta .btn-light {
+    background-color: white;
+    color: #28a745;
+    padding: 12px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.1em;
+    transition: background-color 0.3s, color 0.3s, transform 0.2s;
+}
+
+.cta .btn-light:hover {
+    background-color: #f0f0f0;
+    color: #218838;
+    transform: translateY(-2px);
+}
+
+
+/* Media Queries for Responsiveness */
+@media (max-width: 992px) {
+    .products-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 25px;
+    }
+}
+
+@media (max-width: 768px) {
+    .products-grid {
+        grid-template-columns: 1fr 1fr; /* Dua kolom di tablet */
+        gap: 20px;
+    }
+
+    .product-info h3 {
+        font-size: 1.2em;
+    }
+    .product-price {
+        font-size: 1.1em;
+    }
+    .btn-wa {
+        padding: 7px 12px;
+        font-size: 0.85em;
+    }
+    .product-meta {
+        font-size: 0.8em;
+        gap: 5px;
+    }
+}
+
+@media (max-width: 480px) {
+    .products-grid {
+        grid-template-columns: 1fr; /* Satu kolom di mobile */
+        gap: 20px;
+    }
+    .product-card {
+        max-width: 320px; /* Batasi lebar card di mobile agar tidak terlalu besar */
+        margin: 0 auto; /* Tengahkankan card */
+    }
+}
